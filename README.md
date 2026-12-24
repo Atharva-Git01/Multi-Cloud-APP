@@ -31,16 +31,12 @@ No service has been confirmed to work from start to finish.
 
 ## How it works
 
-```mermaid
-flowchart LR
-    A["File sent to the server"] --> B["Read the file type"]
-    B --> C["Pick the preferred service"]
-    C --> D{"Room left?"}
-    D -->|yes| E["Upload there"]
-    D -->|no| F["Try the next connected service"]
-    F --> D
-    E --> G["Save a record in the database"]
-```
+1. A file is sent to the server.
+2. The server reads the file type.
+3. It picks the preferred service for that type.
+4. If that service has no room left, it tries the next connected one.
+5. It uploads the file there.
+6. It saves a record in the database.
 
 The server is written in Python with FastAPI. It keeps users, files and storage figures in PostgreSQL and encrypts stored provider credentials. The routing rules are in `app/services/routing_engine.py`; each service has its own module in `app/services/providers/`.
 
